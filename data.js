@@ -46,8 +46,9 @@ const JOBS = {
     canFlee: false,
     startPs: 'tousi',
     escape: 'boss',
+    canTakeSp: false,     // SPトレジャーは取れない（#28 てつみくんの提案。探索職の脱出の邪魔をしない）
     growth: { 2: { maxHp: 2 }, 3: { atk: 1 }, 4: { maxHp: 2 }, 5: { maxAp: 1 }, 6: { maxHp: 3 }, 7: { atk: 1 } },
-    desc: 'ダイスはターン1回。ATK＋🎲で殴る。第3層のボスを倒すと出口が開く。',
+    desc: 'ダイスはターン1回。ATK＋🎲で殴る。第3層のボスを倒すと出口が開く。SPトレジャーは取れない。',
   },
   thief: {
     name: '盗賊', kind: '探索職',
