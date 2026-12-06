@@ -374,7 +374,10 @@ async function resolveSquare(p) {
       await info('✨ イベント', '<p>不思議な祭壇が光っている…</p><p>アクションスキル（AS）を1枚得た。</p>');
       await gainAS(p); exploreXp(p, '祭壇を調べた'); await checkLevel(p); break;
     case 'trap': await doTrap(p); break;
-    case 'sp': if (!sq.used) await doChest(p, sq); break;
+    case 'sp':
+      if (sq.used) break;
+      if (JOBS[p.job].canTakeSp === false) { log(`${p.name}（${JOBS[p.job].name}）はSPトレジャーを取れない`); await info('👑 鍵付きの宝箱', `<p>${JOBS[p.job].name}はSPトレジャーを取れない。探索職のために残しておこう。</p>`); break; }
+      await doChest(p, sq); break;
     case 'exit': await doExit(p); break;
     default: log(`${p.name} は${SQ_NAME[sq.type]}に止まった`);
   }
@@ -635,7 +638,7 @@ async function doChest(p, sq) {
   if (!opened) return;
   sq.used = true; p.sp++; p.xp += CONFIG.spXp;
   const forMe = JOBS[p.job].escape === 'sp';
-  await info('👑 スペシャルトレジャー！', `<p>SPトレジャーを手に入れた！（${p.sp}個目・経験値+${CONFIG.spXp}）</p>${forMe ? `<p class="good">${escapeText(p)}</p>` : '<p class="muted">（戦闘職の脱出には不要だが、探索職に取られずに済む）</p>'}`);
+  await info('👑 スペシャルトレジャー！', `<p>SPトレジャーを手に入れた！（${p.sp}個目・経験値+${CONFIG.spXp}）</p>${forMe ? `<p class="good">${escapeText(p)}</p>` : '<p class="muted">（脱出には不要）</p>'}`);
   if (s.autoLock) await gainAS(p);
   await checkLevel(p);
 }
